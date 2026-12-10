@@ -1,15 +1,298 @@
+
 {% extends 'base.html' %}
+{% load static %}
+
+{% block title %}NOVA | Inicio{% endblock %}
 
 {% block content %}
-<h1>Gestor de tareas Django</h1>
 
-<p>Organiza y administra tus actividades.</p>
+<style>
+    .hero {
+        background: linear-gradient(120deg, #1c2340, #292345);
+        border: 1px solid rgba(167,139,250,.18);
+        border-radius: 24px;
+        padding: 55px 45px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 35px;
+    }
 
-{% if user.is_authenticated %}
-    <p>Hola, {{ user.username }}.</p>
-    <a href="{% url 'tasks' %}">Ver mis tareas</a>
-{% else %}
-    <a href="{% url 'signup' %}">Crear cuenta</a>
-    <a href="{% url 'signin' %}">Iniciar sesión</a>
-{% endif %}
+    .hero::after {
+        content: "✦";
+        position: absolute;
+        right: 7%;
+        top: 5%;
+        font-size: 150px;
+        color: rgba(255,255,255,.035);
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.3rem);
+        font-weight: 750;
+        letter-spacing: -1.5px;
+    }
+
+    .hero p {
+        color: #b8bfd3;
+        max-width: 550px;
+        line-height: 1.8;
+    }
+
+    .eyebrow {
+        color: #c4b5fd;
+        font-size: .8rem;
+        letter-spacing: 3px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .nova-card {
+        background: #191f30;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 18px;
+        padding: 27px;
+        height: 100%;
+        transition: transform .25s, border-color .25s;
+    }
+
+    .nova-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(167,139,250,.5);
+    }
+
+    .nova-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(167,139,250,.13);
+        color: #c4b5fd;
+        border-radius: 14px;
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+
+    .juno-card {
+        background: linear-gradient(145deg, #201d36, #191f30);
+        border: 1px solid rgba(167,139,250,.22);
+        border-radius: 20px;
+        padding: 28px;
+        height: 100%;
+    }
+
+    .juno-symbol {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 18px;
+        background: rgba(167,139,250,.15);
+        color: #c4b5fd;
+        font-size: 2rem;
+        margin-bottom: 18px;
+    }
+
+    .section-label {
+        color: #929bb1;
+        font-size: .8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .soft-text {
+        color: #929bb1;
+        line-height: 1.7;
+    }
+
+    .btn-outline-light {
+        border-color: rgba(255,255,255,.25);
+    }
+</style>
+
+<div class="hero">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+
+            <div class="eyebrow">
+                <i class="bi bi-stars me-2"></i>
+                NOVA TASK MANAGEMENT
+            </div>
+
+            {% if user.is_authenticated %}
+
+                <h1>Bienvenido de nuevo,<br>
+                    {{ user.username }}.
+                </h1>
+
+                <p class="mt-3">
+                    Cada pequeño avance cuenta.
+                    Organiza tus actividades, administra tus prioridades
+                    y continúa construyendo algo grande.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'tasks' %}"
+                       class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-list-task me-2"></i>
+                        Mis tareas
+                    </a>
+
+                    <a href="{% url 'completed_tasks' %}"
+                       class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-check2-circle me-2"></i>
+                        Completadas
+                    </a>
+                </div>
+
+            {% else %}
+
+                <h1>Organiza tus ideas.<br>
+                    Construye tus metas.
+                </h1>
+
+                <p class="mt-3">
+                    NOVA es tu espacio personal para organizar actividades,
+                    establecer prioridades y llevar un seguimiento
+                    de cada objetivo.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'signup' %}"
+                       class="btn btn-primary btn-lg px-4">
+                        Comenzar ahora
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="{% url 'signin' %}"
+                       class="btn btn-outline-light btn-lg px-4">
+                        Iniciar sesión
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+<div class="mb-4">
+    <div class="section-label">TU ESPACIO DE TRABAJO</div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="nova-card">
+                <div class="nova-icon">
+                    <i class="bi bi-list-check"></i>
+                </div>
+
+                <h4>Organiza tus tareas</h4>
+
+                <p class="soft-text">
+                    Mantén tus actividades organizadas,
+                    revisa sus detalles y administra tus prioridades.
+                </p>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'tasks' %}"
+                       class="text-decoration-none"
+                       style="color:#c4b5fd">
+                        Explorar tareas
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                {% else %}
+                    <a href="{% url 'signup' %}"
+                       class="text-decoration-none"
+                       style="color:#c4b5fd">
+                        Crear una cuenta
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="nova-card">
+                <div class="nova-icon">
+                    <i class="bi bi-trophy"></i>
+                </div>
+
+                <h4>Reconoce tus avances</h4>
+
+                <p class="soft-text">
+                    Consulta tus actividades completadas
+                    y observa todo lo que has conseguido.
+                    Cada avance merece reconocimiento.
+                </p>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'completed_tasks' %}"
+                       class="text-decoration-none"
+                       style="color:#c4b5fd">
+                        Ver completadas
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                {% else %}
+                    <a href="{% url 'signin' %}"
+                       class="text-decoration-none"
+                       style="color:#c4b5fd">
+                        Acceder a NOVA
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="section-label mt-5">
+    UN PEQUEÑO DETALLE ESPECIAL
+</div>
+
+<div class="juno-card">
+    <div class="row align-items-center">
+
+        <div class="col-md-8">
+
+            <div class="eyebrow">PERSONAL COMPANION</div>
+
+            <h3 class="fw-bold">OTS-14 <span style="color:#c4b5fd">/ Juno</span></h3>
+
+            <p class="soft-text mt-3">
+                Incluso las misiones más grandes comienzan
+                con un pequeño paso.
+            </p>
+
+            <p class="soft-text fst-italic mb-0">
+                «Mantén el rumbo. Yo estaré aquí para acompañarte».
+            </p>
+
+        </div>
+
+        <div class="col-md-4 text-md-end mt-4 mt-md-0">
+    <div class="mx-md-auto mb-3">
+        <img src="{% static 'tasks/images/ots14.png' %}"
+             alt="OTS-14"
+             style="width: 85px;
+                    height: 85px;
+                    object-fit: cover;
+                    border-radius: 18px;
+                    border: 1px solid rgba(167,139,250,.35);
+                    box-shadow: 0 4px 18px rgba(167,139,250,.15);">
+    </div>
+
+    <span class="text-muted small">
+        NOVA · SPECIAL EDITION
+    </span>
+</div>
+
+    </div>
+</div>
+
 {% endblock %}

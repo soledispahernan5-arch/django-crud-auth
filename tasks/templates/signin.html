@@ -1,15 +1,46 @@
+
 {% extends 'base.html' %}
 
-{% block title %}Iniciar sesión{% endblock %}
+{% block title %}NOVA | Iniciar sesión{% endblock %}
 
 {% block content %}
-<h1>Iniciar sesión</h1>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Entrar</button>
-</form>
+            <div class="card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="mb-3">
+                        <i class="bi bi-moon-stars-fill"
+                           style="font-size: 2.5rem; color: #a78bfa;"></i>
+                    </div>
 
-<p>¿No tienes cuenta? <a href="{% url 'signup' %}">Regístrate</a></p>
+                    <h1 class="fw-bold">Bienvenido de nuevo</h1>
+                    <p class="text-muted">
+                        Inicia sesión y continúa donde lo dejaste.
+                    </p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary w-100 mt-3">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>
+                        Entrar a NOVA
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <span class="text-muted">¿Todavía no tienes cuenta?</span>
+                    <a href="{% url 'signup' %}" class="text-decoration-none ms-1">
+                        Regístrate
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
 {% endblock %}

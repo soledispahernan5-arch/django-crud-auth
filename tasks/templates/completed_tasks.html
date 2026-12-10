@@ -1,20 +1,201 @@
+
 {% extends 'base.html' %}
+
+{% block title %}NOVA | Tareas completadas{% endblock %}
 
 {% block content %}
 
-<h1>Mis tareas completadas</h1>
+<style>
+    .completed-header {
+        background: linear-gradient(120deg, #1c2e38, #202b40);
+        border: 1px solid rgba(110,231,183,.17);
+        border-radius: 22px;
+        padding: 32px;
+        margin-bottom: 30px;
+    }
 
-<ul>
+    .completed-eyebrow {
+        color: #6ee7b7;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .completed-header p {
+        color: #b8bfd3;
+        margin-bottom: 0;
+    }
+
+    .completed-card {
+        background: #191f30;
+        border: 1px solid rgba(110,231,183,.13);
+        border-radius: 17px;
+        padding: 23px;
+        height: 100%;
+        transition: .25s ease;
+    }
+
+    .completed-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(110,231,183,.4);
+    }
+
+    .completed-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(110,231,183,.12);
+        color: #6ee7b7;
+        border-radius: 13px;
+        font-size: 1.2rem;
+    }
+
+    .completed-description {
+        color: #929bb1;
+        line-height: 1.7;
+        min-height: 48px;
+    }
+
+    .completed-badge {
+        color: #6ee7b7;
+        background: rgba(110,231,183,.10);
+        border: 1px solid rgba(110,231,183,.2);
+        border-radius: 20px;
+        padding: 5px 11px;
+        font-size: .72rem;
+        font-weight: 700;
+    }
+
+    .completed-link {
+        color: #6ee7b7;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .completed-link:hover {
+        color: #a7f3d0;
+    }
+
+    .completed-empty {
+        background: #191f30;
+        border: 1px dashed rgba(110,231,183,.3);
+        border-radius: 20px;
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    .completed-empty-icon {
+        color: #6ee7b7;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="completed-header">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <div class="completed-eyebrow mb-2">
+                <i class="bi bi-trophy me-2"></i>
+                NOVA · ACHIEVEMENTS
+            </div>
+
+            <h1 class="fw-bold mb-2">Mis tareas completadas</h1>
+
+            <p>
+                Cada objetivo terminado representa un avance.
+                Aquí puedes consultar todo lo que has conseguido.
+            </p>
+        </div>
+
+        <div class="col-md-4 text-md-end mt-4 mt-md-0">
+            <div class="completed-icon mx-md-auto"
+                 style="width:65px;height:65px;font-size:2rem;">
+                <i class="bi bi-check2-all"></i>
+            </div>
+            <span class="text-muted small d-block mt-2">
+                PROGRESS · ARCHIVE
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">Tu progreso</h5>
+    <span class="text-muted small">Objetivos alcanzados</span>
+</div>
+
+<div class="row g-4">
+
     {% for task in tasks %}
-        <li>
-            <a href="{% url 'task_detail' task.id %}">
-                <strong>{{ task.title }}</strong>
-            </a>
-            <p>{{ task.description }}</p>
-        </li>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="completed-card">
+
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="completed-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <span class="completed-badge">
+                        <i class="bi bi-check-circle me-1"></i>
+                        COMPLETADA
+                    </span>
+                </div>
+
+                <h5 class="fw-bold mb-2">
+                    {{ task.title }}
+                </h5>
+
+                <p class="completed-description">
+                    {% if task.description %}
+                        {{ task.description|truncatechars:120 }}
+                    {% else %}
+                        <span class="fst-italic">
+                            Sin descripción disponible.
+                        </span>
+                    {% endif %}
+                </p>
+
+                <hr style="border-color:rgba(255,255,255,.09);">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small">
+                        <i class="bi bi-award me-1"></i>
+                        Objetivo alcanzado
+                    </span>
+
+                    <a href="{% url 'task_detail' task.id %}"
+                       class="completed-link">
+                        Ver detalles
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
     {% empty %}
-        <p>Aún no tienes tareas completadas.</p>
+
+        <div class="col-12">
+            <div class="completed-empty">
+                <div class="completed-empty-icon">
+                    <i class="bi bi-trophy"></i>
+                </div>
+
+                <h4 class="fw-bold">Tu próxima meta te espera</h4>
+
+                <p class="text-muted mb-0">
+                    Todavía no tienes tareas completadas.
+                    Cuando termines una actividad, aparecerá aquí.
+                </p>
+            </div>
+        </div>
+
     {% endfor %}
-</ul>
+
+</div>
 
 {% endblock %}
