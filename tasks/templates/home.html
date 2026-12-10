@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Gestor de tareas Django</h1>
+
+<p>Organiza y administra tus actividades.</p>
+
+{% if user.is_authenticated %}
+    <p>Hola, {{ user.username }}.</p>
+    <a href="{% url 'tasks' %}">Ver mis tareas</a>
+{% else %}
+    <a href="{% url 'signup' %}">Crear cuenta</a>
+    <a href="{% url 'signin' %}">Iniciar sesión</a>
+{% endif %}
+{% endblock %}

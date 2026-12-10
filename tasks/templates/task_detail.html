@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ task.title }}</h1>
+
+<p>Editar información de la tarea:</p>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Guardar cambios</button>
+</form>
+
+<hr>
+
+<form action="{% url 'complete_task' task.id %}" method="POST">
+    {% csrf_token %}
+    <button type="submit">Marcar como completada</button>
+</form>
+
+<form action="{% url 'delete_task' task.id %}" method="POST">
+    {% csrf_token %}
+    <button type="submit">Eliminar tarea</button>
+</form>
+
+<a href="{% url 'tasks' %}">Volver a mis tareas</a>
+
+{% endblock %}

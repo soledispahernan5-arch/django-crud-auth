@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Crear tarea</h1>
+
+<form action="{% url 'create_task' %}" method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Guardar tarea</button>
+</form>
+{% endblock %}
