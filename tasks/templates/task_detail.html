@@ -1,30 +1,125 @@
+
 {% extends 'base.html' %}
 
+{% block title %}NOVA | Editar tarea{% endblock %}
+
 {% block content %}
+<div class="container py-5">
 
-<h1>{{ task.title }}</h1>
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
 
-<p>Editar información de la tarea:</p>
+            <!-- Encabezado -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                <a href="{% url 'tasks' %}"
+                   class="text-decoration-none text-muted">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Volver a mis tareas
+                </a>
 
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
+                {% if task.datecompleted %}
+                    <span class="badge rounded-pill bg-success px-3 py-2">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Completada
+                    </span>
+                {% else %}
+                    <span class="badge rounded-pill px-3 py-2"
+                          style="background: rgba(167,139,250,.15); color: #c4b5fd;">
+                        <i class="bi bi-hourglass-split me-1"></i>
+                        Pendiente
+                    </span>
+                {% endif %}
+            </div>
 
-    <button type="submit">Guardar cambios</button>
-</form>
+            <!-- Panel principal -->
+            <div class="card p-4 p-md-5 mb-4">
 
-<hr>
+                <div class="mb-4">
+                    <div class="mb-3">
+                        <i class="bi bi-pencil-square"
+                           style="font-size: 2.5rem; color: #a78bfa;"></i>
+                    </div>
 
-<form action="{% url 'complete_task' task.id %}" method="POST">
-    {% csrf_token %}
-    <button type="submit">Marcar como completada</button>
-</form>
+                    <h1 class="fw-bold">Editar tarea</h1>
 
-<form action="{% url 'delete_task' task.id %}" method="POST">
-    {% csrf_token %}
-    <button type="submit">Eliminar tarea</button>
-</form>
+                    <p class="text-muted">
+                        Modifica los detalles y mantén tus objetivos organizados.
+                    </p>
+                </div>
 
-<a href="{% url 'tasks' %}">Volver a mis tareas</a>
+                <div class="mb-4">
+                    <label class="text-muted small mb-2">
+                        TAREA ACTUAL
+                    </label>
 
+                    <h3 class="fw-semibold">{{ task.title }}</h3>
+                </div>
+
+                <hr class="border-secondary opacity-25">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary flex-grow-1">
+                            <i class="bi bi-save me-2"></i>
+                            Guardar cambios
+                        </button>
+
+                        <a href="{% url 'tasks' %}"
+                           class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- Acciones de la tarea -->
+            <div class="card p-4">
+
+                <h5 class="fw-bold mb-2">
+                    <i class="bi bi-gear me-2"
+                       style="color: #a78bfa;"></i>
+                    Acciones de la tarea
+                </h5>
+
+                <p class="text-muted small mb-4">
+                    Administra el estado o elimina esta tarea.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    {% if not task.datecompleted %}
+                    <form action="{% url 'complete_task' task.id %}"
+                          method="POST">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Marcar como completada
+                        </button>
+                    </form>
+                    {% endif %}
+
+                    <form action="{% url 'delete_task' task.id %}"
+                          method="POST"
+                          onsubmit="return confirm('¿Seguro que deseas eliminar esta tarea?');">
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn btn-outline-danger">
+                            <i class="bi bi-trash me-2"></i>
+                            Eliminar tarea
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
 {% endblock %}
